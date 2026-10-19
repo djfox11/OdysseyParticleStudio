@@ -78,6 +78,7 @@ OdysseyParticleStudio.exe --romfs <path> --select emitter:AirBubbleGet/BubbleBig
 - `--capture-info <file.json>` also writes the last drawn viewport's rectangle (window pixels) and camera (view and projection matrices, position, near/far), so other renderers can be compared against the capture.
 - `--shader-check N` compiles N random particle shader variations and the material shaders of 20 actors, prints a summary and exits.
 - `OPS_GAMESHADER_DEBUG=1` draws game-shader emitters as flat coverage, for debugging.
+- `OPS_ACTOR_SKIP=deferred,fog,compose` leaves those game-lighting passes out of the actor view (with all three, it shows the stage-lit light buffer clamped to sRGB), for comparisons with other renderers.
 - Environment variables `OPS_EXPAND_ALL=1` and `OPS_INSPECTOR_SCROLL=<px>` help capture collapsed or long content.
 
 ## Layout

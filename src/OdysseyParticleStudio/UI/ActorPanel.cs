@@ -90,7 +90,7 @@ public sealed class ActorPanel(UiContext ctx)
         var preset = _lightingSource != LightingSource.Css ? ctx.Lighting?.Preset : null;
         ctx.HdrCompose.Preset = preset;
         ctx.HdrCompose.ColorCorrection = preset != null ? ctx.Graphics?.GetColorCorrection(preset.FileName) : null;
-        _renderOptions.Compose = preset != null ? ctx.HdrCompose : null;
+        _renderOptions.Compose = preset != null && !SkipPasses.Contains("compose") ? ctx.HdrCompose : null;
         _renderOptions.Scene = preset != null && ctx.Lighting is { } l ? l.SceneForEffects() : null;
         _renderOptions.SceneBackground = Sky(preset) != null;
 
@@ -271,8 +271,10 @@ public sealed class ActorPanel(UiContext ctx)
         targets.ResolveDepth(camera);
         if (lighting != null)
         {
-            ctx.Deferred.Apply(camera, targets, lighting);
-            ctx.Deferred.ApplyFog(camera, targets, lighting);
+            if (!SkipPasses.Contains("deferred"))
+                ctx.Deferred.Apply(camera, targets, lighting);
+            if (!SkipPasses.Contains("fog"))
+                ctx.Deferred.ApplyFog(camera, targets, lighting);
         }
         targets.BindLightBuffer();
         MaterialPass(Rendering.MaterialPass.Translucent);
@@ -310,6 +312,14 @@ public sealed class ActorPanel(UiContext ctx)
     }
 
     private enum LightingSource { Css, Stage, Preset }
+
+    /// <summary>
+    /// Debug (<c>OPS_ACTOR_SKIP=deferred,fog,compose</c>): passes of the game lighting to leave out, e.g. to compare the
+    /// stage-lit light buffer alone with another renderer.
+    /// </summary>
+    private static readonly HashSet<string> SkipPasses =
+        (Environment.GetEnvironmentVariable("OPS_ACTOR_SKIP") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+        .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
     private const string DefaultLightingStage = "CapWorldHomeStage";
 
