@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\OdysseyParticleStudio.Formats\OdysseyParticleStudio.Formats.csproj" />
+    <ProjectReference Include="..\..\src\OdysseyParticleStudio.Vfx\OdysseyParticleStudio.Vfx.csproj" />
+    <ProjectReference Include="..\..\src\OdysseyParticleStudio.Smo\OdysseyParticleStudio.Smo.csproj" />
+    <ProjectReference Include="..\..\src\OdysseyParticleStudio.Sim\OdysseyParticleStudio.Sim.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="ShaderLibrary" HintPath="$(EffectLibDir)LIb\ShaderLibrary.dll" />
+    <Reference Include="BfresLibrary" HintPath="$(EffectLibDir)LIb\BfresLibrary.dll" />
+    <Reference Include="Syroot.Maths" HintPath="$(EffectLibDir)LIb\Syroot.Maths.dll" />
+    <Reference Include="Syroot.NintenTools.NSW.Bntx" HintPath="$(EffectLibDir)LIb\Syroot.NintenTools.NSW.Bntx.dll" />
+  </ItemGroup>
+</Project>

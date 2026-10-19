@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>BFRES actor models for the preview: skeletons, skinned meshes, materials, skeletal and bone-visibility animation. Plain data and maths (no GL).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OdysseyParticleStudio.Vfx\OdysseyParticleStudio.Vfx.csproj" />
+  </ItemGroup>
+
+  <!-- Prebuilt libraries shipped with EffectLibrary (KillzXGaming). -->
+  <ItemGroup>
+    <Reference Include="BfresLibrary" HintPath="$(EffectLibDir)LIb\BfresLibrary.dll" />
+    <Reference Include="Syroot.NintenTools.NSW.Bntx" HintPath="$(EffectLibDir)LIb\Syroot.NintenTools.NSW.Bntx.dll" />
+    <Reference Include="Syroot.BinaryData" HintPath="$(EffectLibDir)LIb\Syroot.BinaryData.dll" />
+    <Reference Include="Syroot.Maths" HintPath="$(EffectLibDir)LIb\Syroot.Maths.dll" />
+  </ItemGroup>
+</Project>

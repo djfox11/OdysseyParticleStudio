@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\src\Directory.Build.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Description>Developer probe for reverse engineering: dumps translated shaders and data statistics from a romfs.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\OdysseyParticleStudio.Smo\OdysseyParticleStudio.Smo.csproj" />
+    <ProjectReference Include="..\..\src\OdysseyParticleStudio.Sim\OdysseyParticleStudio.Sim.csproj" />
+    <Reference Include="ShaderLibrary" HintPath="$(EffectLibDir)LIb\ShaderLibrary.dll" />
+    <Reference Include="BfresLibrary" HintPath="$(EffectLibDir)LIb\BfresLibrary.dll" />
+    <Reference Include="Syroot.Maths" HintPath="$(EffectLibDir)LIb\Syroot.Maths.dll" />
+  </ItemGroup>
+</Project>

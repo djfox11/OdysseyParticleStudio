@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Dependency-free readers for Nintendo container formats (Yaz0, SARC, BYML) and Tegra X1 texture deswizzling.</Description>
+  </PropertyGroup>
+</Project>

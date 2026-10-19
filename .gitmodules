@@ -1,0 +1,9 @@
+[submodule "external/Cafe-Shader-Studio"]
+	path = external/Cafe-Shader-Studio
+	url = https://github.com/KillzXGaming/Cafe-Shader-Studio
+[submodule "external/EffectLibrary"]
+	path = external/EffectLibrary
+	url = https://github.com/KillzXGaming/EffectLibrary
+[submodule "external/ShaderLibrary"]
+	path = external/ShaderLibrary
+	url = https://github.com/KillzXGaming/ShaderLibrary

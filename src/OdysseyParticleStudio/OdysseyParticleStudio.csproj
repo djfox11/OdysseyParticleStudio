@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AssemblyName>OdysseyParticleStudio</AssemblyName>
+    <RootNamespace>OdysseyParticleStudio</RootNamespace>
+    <Product>Odyssey Particle Studio</Product>
+    <!-- WinForms is only used for native dialogs; avoid its implicit usings clashing with OpenTK/ImGui names. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System" />
+    <Using Include="System.Collections.Generic" />
+    <Using Include="System.IO" />
+    <Using Include="System.Linq" />
+    <Using Include="System.Threading.Tasks" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OdysseyParticleStudio.Smo\OdysseyParticleStudio.Smo.csproj" />
+    <ProjectReference Include="..\OdysseyParticleStudio.Sim\OdysseyParticleStudio.Sim.csproj" />
+  </ItemGroup>
+
+  <!-- Cafe Shader Studio: OpenTK 3 + ImGui.NET (docking build) and its ImGui OpenGL controller, compiled from the submodule. -->
+  <ItemGroup>
+    <Reference Include="OpenTK" HintPath="$(CssDir)CafeShaderStudio\Lib\OpenTK.dll" />
+    <Reference Include="ImGui.NET" HintPath="$(CssDir)CafeShaderStudio\Lib\ImGui.NET.dll" />
+    <Compile Include="$(CssDir)CafeStudio.UI\ImGuiController\*.cs" Link="External\CafeStudio.UI\%(Filename)%(Extension)" />
+    <None Include="$(CssDir)CafeShaderStudio\cimgui.dll" Link="cimgui.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(CssDir)CafeShaderStudio\Lib\Font.ttf" Link="Lib\Font.ttf" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(CssDir)CafeShaderStudio\Lib\OpenFontIcons.ttf" Link="Lib\OpenFontIcons.ttf" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <!-- Cafe Shader Studio's lighting inputs for SMO's material shaders (environment cube, directional light colour). -->
+    <None Include="$(CssDir)CafeShaderStudio\Resources\CubemapHDR2.dds" Link="Resources\CubemapHDR2.dds" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(CssDir)BfresEditor\Resources\HalfMap.dds" Link="Resources\HalfMap.dds" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Syroot.NintenTools.NSW.Bntx" HintPath="$(EffectLibDir)LIb\Syroot.NintenTools.NSW.Bntx.dll" />
+    <Reference Include="ShaderLibrary" HintPath="$(EffectLibDir)LIb\ShaderLibrary.dll" />
+    <Reference Include="BfresLibrary" HintPath="$(EffectLibDir)LIb\BfresLibrary.dll" />
+    <Reference Include="Syroot.BinaryData" HintPath="$(EffectLibDir)LIb\Syroot.BinaryData.dll" />
+    <Reference Include="Syroot.Maths" HintPath="$(EffectLibDir)LIb\Syroot.Maths.dll" />
+  </ItemGroup>
+</Project>

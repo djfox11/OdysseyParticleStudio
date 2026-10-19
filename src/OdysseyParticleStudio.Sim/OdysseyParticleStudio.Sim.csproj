@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Deterministic, engine-agnostic nn::vfx particle simulation (no graphics dependencies).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OdysseyParticleStudio.Vfx\OdysseyParticleStudio.Vfx.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BfresLibrary" HintPath="$(EffectLibDir)LIb\BfresLibrary.dll" />
+  </ItemGroup>
+</Project>

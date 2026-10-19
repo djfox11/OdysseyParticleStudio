@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Super Mario Odyssey data: romfs layout, EffectDataBase actor bindings, base/patch ptcl resolution, actor archives (models, parts, animations).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OdysseyParticleStudio.Formats\OdysseyParticleStudio.Formats.csproj" />
+    <ProjectReference Include="..\OdysseyParticleStudio.Vfx\OdysseyParticleStudio.Vfx.csproj" />
+    <ProjectReference Include="..\OdysseyParticleStudio.Models\OdysseyParticleStudio.Models.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="OdysseyParticleStudio.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BfresLibrary" HintPath="$(EffectLibDir)LIb\BfresLibrary.dll" />
+    <Reference Include="ShaderLibrary" HintPath="$(EffectLibDir)LIb\ShaderLibrary.dll" />
+    <Reference Include="Syroot.Maths" HintPath="$(EffectLibDir)LIb\Syroot.Maths.dll" />
+    <Reference Include="Syroot.NintenTools.NSW.Bntx" HintPath="$(EffectLibDir)LIb\Syroot.NintenTools.NSW.Bntx.dll" />
+  </ItemGroup>
+</Project>

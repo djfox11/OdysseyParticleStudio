@@ -1,0 +1,17 @@
+<Project>
+  <!-- Shared settings for our own projects only. The submodules under external/ keep their own settings. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- NU1903: transitive System.Drawing.Common advisories pulled in by Cafe Shader Studio. -->
+    <NoWarn>$(NoWarn);NU1903;CS1591</NoWarn>
+    <RepoRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))\</RepoRoot>
+    <ExternalDir>$(RepoRoot)external\</ExternalDir>
+    <CssDir>$(ExternalDir)Cafe-Shader-Studio\</CssDir>
+    <EffectLibDir>$(ExternalDir)EffectLibrary\EffectLibrary\</EffectLibDir>
+    <ShaderLibDir>$(ExternalDir)ShaderLibrary\</ShaderLibDir>
+  </PropertyGroup>
+</Project>

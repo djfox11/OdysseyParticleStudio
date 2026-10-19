@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>nn::vfx (VFXB / .ptcl) resource model on top of KillzXGaming's EffectLibrary: textures, primitives, shader translation.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OdysseyParticleStudio.Formats\OdysseyParticleStudio.Formats.csproj" />
+    <ProjectReference Include="$(EffectLibDir)EffectLibrary.csproj" />
+  </ItemGroup>
+
+  <!-- Prebuilt libraries shipped with EffectLibrary (it is built against exactly these). -->
+  <ItemGroup>
+    <Reference Include="ShaderLibrary" HintPath="$(EffectLibDir)LIb\ShaderLibrary.dll" />
+    <Reference Include="BfresLibrary" HintPath="$(EffectLibDir)LIb\BfresLibrary.dll" />
+    <Reference Include="Syroot.NintenTools.NSW.Bntx" HintPath="$(EffectLibDir)LIb\Syroot.NintenTools.NSW.Bntx.dll" />
+    <Reference Include="Syroot.BinaryData" HintPath="$(EffectLibDir)LIb\Syroot.BinaryData.dll" />
+    <Reference Include="Syroot.Maths" HintPath="$(EffectLibDir)LIb\Syroot.Maths.dll" />
+  </ItemGroup>
+
+  <!-- Ryujinx shader translator (Maxwell bytecode -> GLSL), as vendored by ShaderLibrary's compile tool. MIT licensed. -->
+  <ItemGroup>
+    <Reference Include="Ryujinx.Graphics.Shader" HintPath="$(ShaderLibDir)ShaderLibrary.CompileTool\Libs\Ryujinx.Graphics.Shader.dll" />
+    <Reference Include="Ryujinx.Common" HintPath="$(ShaderLibDir)ShaderLibrary.CompileTool\Libs\Ryujinx.Common.dll" />
+    <Reference Include="Spv.Generator" HintPath="$(ShaderLibDir)ShaderLibrary.CompileTool\Libs\Spv.Generator.dll" />
+    <None Include="$(ShaderLibDir)ShaderLibrary.CompileTool\Libs\Ryujinx License.txt" Link="Licenses\Ryujinx License.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
