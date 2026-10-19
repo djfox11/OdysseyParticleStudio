@@ -89,6 +89,7 @@ OdysseyParticleStudio.exe --romfs <path> --select emitter:AirBubbleGet/BubbleBig
 | `src/OdysseyParticleStudio.Sim` | Deterministic particle simulation: emission schedule, volume sampling, spawn records, closed-form evaluation |
 | `src/OdysseyParticleStudio.Models` | BFRES actor models: skeletons, skinned meshes, materials, skeletal/visibility animation and posing (no GL) |
 | `src/OdysseyParticleStudio.Smo` | romfs layout, EffectDataBase, base/patch resolution and cross-reference indices; actor archives (parts, animation archives) and the action → effect timeline |
+| `src/OdysseyParticleStudio.Rendering` | OpenGL rendering without UI: particles and materials with the game's shaders, and the game's lighting (light maps, sky capture, deferred shading, fog, HDR compose), so tools can bake headlessly |
 | `src/OdysseyParticleStudio` | The app: OpenTK 3 + Dear ImGui (Cafe Shader Studio's controller), static panel layout |
 | `tests/` | xUnit tests |
 | `external/` | Submodules: Cafe-Shader-Studio, EffectLibrary, ShaderLibrary (KillzXGaming) |

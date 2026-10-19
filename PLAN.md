@@ -73,7 +73,7 @@ OdysseyParticleStudio.sln
 ├─ src/OdysseyParticleStudio.Smo      – romfs, EffectDataBase, base+patch resolution, cross-reference indices         [done]
 ├─ src/OdysseyParticleStudio          – the app: OpenTK 3 GameWindow + Dear ImGui, static panel layout             [done]
 ├─ src/OdysseyParticleStudio.Sim      – deterministic, analytic particle simulation (no GL)                     [done]
-└─ src/OdysseyParticleStudio/Rendering – GL particle renderer (generic shaders)       [done; game-shader path next]
+└─ src/OdysseyParticleStudio.Rendering – GL rendering library: particles, materials, game lighting; no UI   [done]
 ```
 
 **Dependency versions (must resolve before milestone 6).** CSS's projects pull in older `BfresLibrary`,

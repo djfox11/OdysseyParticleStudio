@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>OpenGL rendering: particles with the game's shaders, SMO material shaders, and the game's lighting (light maps, sky capture, deferred shading, fog, HDR compose). No UI, so tools can render or bake headlessly.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="OdysseyParticleStudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OdysseyParticleStudio.Smo\OdysseyParticleStudio.Smo.csproj" />
+    <ProjectReference Include="..\OdysseyParticleStudio.Sim\OdysseyParticleStudio.Sim.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- OpenTK 3, as Cafe Shader Studio ships it (the app uses the same DLL). -->
+    <Reference Include="OpenTK" HintPath="$(CssDir)CafeShaderStudio\Lib\OpenTK.dll" />
+    <Reference Include="Syroot.NintenTools.NSW.Bntx" HintPath="$(EffectLibDir)LIb\Syroot.NintenTools.NSW.Bntx.dll" />
+    <Reference Include="ShaderLibrary" HintPath="$(EffectLibDir)LIb\ShaderLibrary.dll" />
+    <Reference Include="BfresLibrary" HintPath="$(EffectLibDir)LIb\BfresLibrary.dll" />
+    <Reference Include="Syroot.BinaryData" HintPath="$(EffectLibDir)LIb\Syroot.BinaryData.dll" />
+    <Reference Include="Syroot.Maths" HintPath="$(EffectLibDir)LIb\Syroot.Maths.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Cafe Shader Studio's lighting inputs for SMO's material shaders (environment cube, directional light colour),
+         copied next to whatever uses this library. -->
+    <None Include="$(CssDir)CafeShaderStudio\Resources\CubemapHDR2.dds" Link="Resources\CubemapHDR2.dds" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(CssDir)BfresEditor\Resources\HalfMap.dds" Link="Resources\HalfMap.dds" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+</Project>
