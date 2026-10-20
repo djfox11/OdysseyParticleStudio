@@ -89,6 +89,14 @@ public class VisibilityStateTests
     }
 
     [Fact]
+    public void CapturableActorsGoWithoutMariosCap()
+    {
+        Assert.Equal("HackOffCapOff", ActorModel.PickDefaultVisibilityState(["HackOffCapOff", "HackOffCapOn", "HackOnCapOff", "HackOnCapOn"], capturable: true));
+        Assert.Equal("CapOff", ActorModel.PickDefaultVisibilityState(["CapOff", "CapOn"], capturable: true));
+        Assert.Equal("HackOff", ActorModel.PickDefaultVisibilityState(["CapOn", "HackOff", "HackOn", "HackOnCapOff"], capturable: true));
+    }
+
+    [Fact]
     public void VisibilityFramesLoopOrClamp()
     {
         var anim = new VisibilityAnimation { Name = "v", FrameCount = 10, Loop = true, BoneNames = ["a"], BaseValues = [true], Curves = [] };
@@ -212,6 +220,23 @@ public class ActorLoadingTests(CatalogFixture fixture, ITestOutputHelper output)
         Assert.Equal("CapOn", actor.DefaultVisibilityState(head));
         Assert.Contains("CapOff", actor.VisibilityStates(head));
         Assert.DoesNotContain(actor.VisibilityStates(head), actor.Actions.Contains);
+    }
+
+    [RomFsFact]
+    public void WildGoombasShowTheirOwnEyebrows()
+    {
+        // Kuribo's CapOn states swap its eyebrows for the ones pushed down by Mario's cap; Bowser's Cap is his own hat.
+        var kuribo = ActorLoader.Load(Catalog.RomFs, Catalog.Database, "Kuribo");
+        Assert.True(kuribo.Capturable);
+        Assert.Equal("HackOffCapOff", kuribo.DefaultVisibilityState(kuribo.Body));
+        var visibility = new Dictionary<string, bool>();
+        kuribo.Body.GetVisibilityAnimation("HackOffCapOff")!.Evaluate(0, visibility);
+        Assert.True(visibility["EyeBrow"]);
+        Assert.False(visibility["EyeBrowCap"]);
+
+        var koopa = ActorLoader.Load(Catalog.RomFs, Catalog.Database, "Koopa");
+        Assert.False(koopa.Capturable);
+        Assert.Equal("CapOn", koopa.DefaultVisibilityState(koopa.Body));
     }
 
     [RomFsFact]

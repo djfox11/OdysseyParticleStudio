@@ -45,11 +45,15 @@ public sealed class ActorModel
     /// <summary>
     /// The state a model most likely shows by default, or null to keep the bones' own visibility: the normal state among
     /// <paramref name="states"/>: a "Default" state, else not captured with the cap or hat on, else
-    /// something switched on. Other names (Off, Break1, DemoStart…) are situational, so they're never picked.
+    /// something switched on. Other names (Off, Break1, DemoStart…) are situational, so they're never picked. On a
+    /// <paramref name="capturable"/> actor the cap is Mario's (CapOn adds his cap, mustache or capture eyebrows), so the
+    /// normal state is the one without it.
     /// </summary>
-    public static string? PickDefaultVisibilityState(IReadOnlyCollection<string> states)
+    public static string? PickDefaultVisibilityState(IReadOnlyCollection<string> states, bool capturable = false)
     {
-        string[] preferred = ["Default", "HackOffCapOn", "HackOff", "CapOn", "HatOn", "HelmetOn", "On", "Show", "LightOn", "WaitVis"];
+        string[] preferred = capturable
+            ? ["Default", "HackOffCapOff", "HackOff", "CapOff", "HatOn", "HelmetOn", "On", "Show", "LightOn", "WaitVis"]
+            : ["Default", "HackOffCapOn", "HackOff", "CapOn", "HatOn", "HelmetOn", "On", "Show", "LightOn", "WaitVis"];
         return preferred.FirstOrDefault(states.Contains);
     }
 
@@ -91,6 +95,9 @@ public sealed class Actor
     public string? EffectTableName { get; init; }
     public ActorEffectTable? Effects { get; init; }
 
+    /// <summary>Whether Mario can capture the actor, so its Cap visibility states are about Mario's cap.</summary>
+    public bool Capturable { get; init; }
+
     /// <summary>Things that couldn't be loaded (missing part archives, unreadable textures).</summary>
     public required IReadOnlyList<string> Warnings { get; init; }
 
@@ -115,7 +122,7 @@ public sealed class Actor
     private readonly Dictionary<ActorModel, IReadOnlyList<string>> _visibilityStates = new(ReferenceEqualityComparer.Instance);
 
     /// <summary>The state <paramref name="model"/> most likely shows by default (see <see cref="ActorModel.PickDefaultVisibilityState"/>).</summary>
-    public string? DefaultVisibilityState(ActorModel model) => ActorModel.PickDefaultVisibilityState(VisibilityStates(model));
+    public string? DefaultVisibilityState(ActorModel model) => ActorModel.PickDefaultVisibilityState(VisibilityStates(model), Capturable);
 }
 
 /// <summary>Loads actors from ObjectData.</summary>
@@ -143,6 +150,12 @@ public static class ActorLoader
     {
         ["Mario"] = [("MarioHead", "Head")],
     };
+
+    /// <summary>
+    /// Capture targets (InitHackCap.byml) whose Cap states are their own headwear: Bowser's is his top hat (his captured
+    /// form is the separate KoopaHack actor).
+    /// </summary>
+    private static readonly HashSet<string> OwnCapActors = new(StringComparer.Ordinal) { "Koopa" };
 
     /// <summary>The ObjectData archive that previews an effect table, or null (stage-only effects have no model).</summary>
     public static string? FindArchive(GameRomFs romFs, string effectTableName) =>
@@ -191,6 +204,7 @@ public static class ActorLoader
             Parts = parts,
             EffectTableName = effectTable,
             Effects = effectTable != null ? database.Actors.FirstOrDefault(a => a.ActorName == effectTable) : null,
+            Capturable = archive.Find("InitHackCap.byml") != null && !OwnCapActors.Contains(archiveName),
             Warnings = warnings,
         };
     }
