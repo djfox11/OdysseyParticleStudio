@@ -74,7 +74,7 @@ OdysseyParticleStudio.exe --romfs <path> --select emitter:AirBubbleGet/BubbleBig
 - `--browser-tab` takes `Sets|Actors|Textures|Primitives`, and `--search` sets the filter text.
 - `--frame N` pauses the simulation preview at frame N.
 - `--renderer game|generic` picks the preview renderer, and `--solo <emitter>` shows a single emitter of the set.
-- In the Actor tab, `--action <name>` plays an action, `--fire <effect>` starts an effect at frame 0, and `--frame N` pauses at frame N (e.g. `--select actor:Mario --tab Actor --action FireRun --frame 20`).
+- In the Actor tab, `--action <name>` plays an action, `--fire <effect>` starts an effect at frame 0, and `--frame N` pauses at frame N (e.g. `--select actor:Mario --tab Actor --action FireRun --frame 20`). `--no-grid` hides the floor grid.
 - `--capture-info <file.json>` also writes the last drawn viewport's rectangle (window pixels) and camera (view and projection matrices, position, near/far), so other renderers can be compared against the capture.
 - `--shader-check N` compiles N random particle shader variations and the material shaders of 20 actors, prints a summary and exits.
 - `OPS_GAMESHADER_DEBUG=1` draws game-shader emitters as flat coverage, for debugging.

@@ -364,6 +364,8 @@ public sealed class MainLayout : IDisposable
         _pendingFire = _options.Fire;
         if (_options.Lighting is { } lighting)
             _workspace.Actor.SetLighting(lighting);
+        if (_options.NoGrid)
+            _workspace.Actor.RenderOptions.Grid = false;
         _pendingSolo = _options.Solo;
         if (_options.GameShaders is { } game)
             _workspace.Preview.RenderOptions.UseGameShaders = game;

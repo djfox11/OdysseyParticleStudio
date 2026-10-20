@@ -30,6 +30,9 @@ public sealed class StartupOptions
     public string? Action { get; set; }
     public string? Fire { get; set; }
     public string? Lighting { get; set; }
+
+    /// <summary>Hides the actor view's floor grid (cleaner captures for comparing backgrounds).</summary>
+    public bool NoGrid { get; set; }
     public int? Width { get; set; }
     public int? Height { get; set; }
 
@@ -54,6 +57,7 @@ public sealed class StartupOptions
                 case "--action": o.Action = Next(); break;
                 case "--fire": o.Fire = Next(); break;
                 case "--lighting": o.Lighting = Next(); break;
+                case "--no-grid": o.NoGrid = true; break;
                 case "--renderer": o.GameShaders = Next() switch { "game" => true, "generic" => false, _ => null }; break;
                 case "--size":
                     var parts = (Next() ?? "").Split('x');
