@@ -1,8 +1,6 @@
 # Odyssey Particle Studio — Plan
 
-Goal: a Cafe Shader Studio–style tool for Super Mario Odyssey **particle effects**. It should browse, simulate and render emitter sets with the game's own particle shaders, preview them on actors, and later edit and save them.
-
----
+I wanted a tool like Cafe Shader Studio for Super Mario Odyssey's particle effects. The idea was to browse emitter sets, play them back with the game's shaders and see how they look on the actors that use them. Editing and saving effects were part of the original plan. The later milestones focus on the viewer and getting the lighting closer to the game.
 
 ## 1. What's in the dump (verified)
 
@@ -88,7 +86,7 @@ Design rules:
 - **Load lazily.** 162 MB of ptcl and 55 MB of BNTX is too much to decode at startup. Use the GTNT/G3NT name tables and decode textures and primitives on first use. Translate shaders on demand and cache the GLSL to disk, keyed by variation index.
 - **Fall back per emitter,** like CSS's "red material". If game-shader translation or binding fails, that emitter uses the generic shader, with a visible flag.
 
-## 4. Rendering strategy: two tiers
+## 4. When the preview uses each renderer
 
 1. **Generic renderer (first).** Hand-written GLSL that approximates the emitter's combiner settings: colour/alpha sources, texture slots 0–2, blend/depth state, billboard modes (billboard, Y-billboard, directional, polygon, primitive mesh), soft particles, tex pattern and UV scroll. This gets most effects to look roughly right early.
 2. **Game-shader path (the "shader studio" part).** Each emitter's `ShaderRefInfo` points to a BNSH variation index in `GRSN`. That makes variant selection a direct index, which is easier than bfsha option matching. Translate it with Ryujinx, the same way CSS does. The real work is feeding the shader what it expects:
@@ -152,7 +150,7 @@ Design rules:
   - Flags are stored as the string `"o"`.
   - `DrawCategoryList.byml` is the one array-rooted file.
 
-## 9. Findings from milestone 2 (simulation)
+## 9. How the particle simulation works (M2)
 
 **The game's shaders are the ground truth for per-particle maths.**
 - **`sysEmitterStaticUniformBlock` is the raw `EmitterData` binary.**
@@ -236,7 +234,7 @@ These were read from the translated vertex and fragment shaders (`tools/Probe`: 
 
 **Next:** milestone 4; see §11.
 
-## 11. Findings from milestone 4 (game shaders)
+## 11. Getting the game's particle shaders running (M4)
 
 Each emitter is drawn with its own BNSH program: translated by Ryujinx, then rewritten (`GameShaderSource`) to use fixed bindings, plus a single colour output. It is compiled on the render thread a few programs per frame (`GameShaderCache`), and the generic renderer is the fallback. `--shader-check 2500` compiles 2,500/2,500 variations (862 write the G-buffer).
 
@@ -312,7 +310,7 @@ Each emitter is drawn with its own BNSH program: translated by Ryujinx, then rew
 - no RenderDoc side-by-side has been done yet;
 - emitter-plugin blocks (`EP**`) and child emitters are milestone 5.
 
-## 12. Findings from milestone 6 (actor preview)
+## 12. Playing effects on actors (M6)
 
 The Actor tab (on an EffectDataBase table) and the On actor tab (on one of its effects) play an actor's model and animations with the effects EffectDataBase binds to its actions.
 
@@ -366,7 +364,7 @@ Joints not in the skeleton (`SandSurface`, `SpinCap`) are matrices the game regi
 
 KuriboRun's dust (alpha process 4) is invisible in the effect preview too, which points at effect rendering rather than placement.
 
-## 13. Model materials: Cafe Shader Studio parity
+## 13. Matching actor materials to Cafe Shader Studio
 
 Actor models render with SMO's own material shaders, fed as Cafe Shader Studio feeds them. Effects also share the same environment and the actor's depth. Game parity (stage environments, deferred lighting, shadows) is a later step.
 
@@ -486,7 +484,7 @@ None of the M5 structures are described by EffectLibrary or any public source (f
 - area-loop clipping;
 - a generic-renderer ribbon fallback.
 
-## 15. Milestone 8: game lighting parity
+## 15. Getting the lighting closer to the game (M8)
 
 Goal: light actors and effects as the game does in a chosen stage and area, rather than with CSS's fixed cube and
 directional light. Editing and export (M7) are deprioritised; the tool stays a viewer.

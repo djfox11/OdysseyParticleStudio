@@ -1,53 +1,29 @@
 # Odyssey Particle Studio
 
-A Cafe Shader Studio–style tool for **Super Mario Odyssey particle effects** (nn::vfx, `EffectData/EffectPtcl.szs`).
-It browses and inspects every emitter set, emitter, texture, primitive and shader, cross-referenced with the
-actor effect bindings in `EffectDataBase.szs`. It also plays and renders effects with a deterministic particle simulation, drawing each emitter with the
-game's own shader (translated from BNSH) or a generic GL renderer.
-See [PLAN.md](PLAN.md) for the roadmap and the reverse-engineering notes.
+I built Odyssey Particle Studio to see how Super Mario Odyssey's particle effects work and play them back outside the game. You can open an effect on its own, look through its emitters and shaders, or see it play alongside the animation that triggers it on an actor.
 
-No game data is included. Point the app at your own romfs dump.
+You'll need your own romfs dump. For details on the file formats, simulation and rendering, see [PLAN.md](PLAN.md).
 
-## Features (milestones 1–6)
+## What you can do
 
-- **Browser:** searchable emitter sets (base + patch, with override badges), actors → effects, a texture gallery and primitives.
-- **Inspector:**
-  - emitter summary (emission, life, volume, colours);
-  - samplers with thumbnails;
-  - sub-sections (EA\*\* animations decoded, others as hex plus a float view);
-  - a raw, version-aware property grid with 8-key gradients and curves;
-  - "used by" cross-links.
-- **Workspace:**
-  - set and emitter overviews (lifecycle timeline, colour/alpha/scale over life, texture strips);
-  - texture viewer (channel solo, mips, zoom/pan);
-  - shader viewer (BNSH → GLSL via Ryujinx, reflection names, syntax highlighting, copy/save);
-  - 3D primitive preview.
-- **Preview:**
-  - plays emitter sets with a deterministic simulation built from the game's own shader maths (closed-form motion with air resistance and gravity, rotation, colour/alpha/scale over life, emitter animations);
-  - simulates child emitters (one instance per parent particle, with inherited velocity, scale and colour), fields (spin, curl noise, random, collision, convergence, magnet, position add), stripes (connection and history ribbons drawn with the game's stripe shaders) and area loops;
-  - renders each emitter with **the game's own shader**: the BNSH program translated to GLSL, then fed with the emitter's data, per-particle attributes, depth, frame copy and a stand-in environment. G-buffer shaders are composited forward;
-  - falls back per emitter to a generic GL renderer (textures, flipbooks and UV scroll, the game's combiner modes, all 8 billboard types, mesh particles) while a shader compiles or if it fails. A **Game shaders** toggle switches the whole preview, and each emitter shows a `game` / `generic` chip;
-  - compiled shaders are cached on disk (`%LOCALAPPDATA%\OdysseyParticleStudio\ShaderCache`, about 50 MB). On first launch, every shader is compiled in the background on a second GL context, so effects then open without a compile pause. This can be turned off under View → Precompile game shaders;
-  - HDR with exposure and tonemapping;
-  - timeline with play/pause/step/scrub/loop/speed;
-  - per-emitter show/hide and Alt+click solo;
-  - effect-scale and gravity overrides, background presets, grid, seed re-roll;
-  - a debug view of the raw simulation, and warnings for features not simulated yet.
-- **Actor preview** (the Actor tab on an actor; "On actor" on one of its effects):
-  - loads the actor's model from ObjectData with its parts (e.g. Mario's head, face, eyes and hands) and its animations (including Mario's `PlayerAnimation*` archives);
-  - draws it with SMO's own material shaders (`ShaderData/alRenderMaterial`), lit like Cafe Shader Studio with its environment cube and directional light; effects share that environment and the model's depth (soft particles);
-  - pick an action: its animation plays and the effects EffectDataBase binds to it start on their frames and joints, following the joint or not per the effect's flags;
-  - fire code-triggered effects (hits, deaths, …) by hand, pick floor-material variants (sand, water, snow…), show joints and effect anchors;
-  - timeline with play/pause/step/scrub/loop/speed; effects render with the game shaders as in the effect preview.
-- **Dashboard:** counts, patch overrides, and EffectDataBase references that resolve to no emitter set.
-- **Navigation:** back/forward (Alt+←/→), Esc returns to the dashboard, F5 reloads.
+- **Find an effect.** Search emitter sets or look up an actor to see which effects it uses. Patch overrides are marked in the browser, and the dashboard lists any effect bindings that point to missing sets.
+- **See what's in it.** Inspect emission, lifetime, volume, colours, samplers and 8-key gradients and curves. The inspector decodes `EA**` animations and shows other subsections as hex or floats. Use the cross-links to see what uses each asset.
+- **View the assets.** Check a texture's individual channels or mip levels, preview a primitive in 3D, or copy and save GLSL translated from BNSH through Ryujinx. The set and emitter views also show textures and how colour, alpha and scale change over time.
+- **Play or scrub an effect.** The simulation is deterministic, so you can step through the same frames every time. It handles gravity, air resistance, emitter animations, children, fields, connection and trail ribbons, and area loops. You can solo an emitter with Alt+click, change the seed, or tweak gravity, scale, exposure and the background. If something looks off, check the raw simulation view and its warnings.
+- **Switch renderers.** The preview feeds the translated game shaders with emitter data, particle attributes, depth and a copy of the frame. While a shader compiles or if it fails, that emitter uses the generic OpenGL preview. It supports mesh particles, all eight billboard types, flipbooks, UV scrolling and the game's combiner modes. The `game` and `generic` labels show which renderer each emitter is using.
+- **Try it on an actor.** Open the **Actor** tab or click **On actor** from an effect. Pick an action to play the animation and trigger effects on their bound frames and joints. You can also fire effects like hits by hand, switch between floor materials like sand and snow, and show the joints and effect anchors. The actor uses its game material shaders, and its effects share the lighting and model depth for soft particles.
 
-## Building
+The app compiles game shaders in the background on first launch and caches them in `%LOCALAPPDATA%\OdysseyParticleStudio\ShaderCache` (about 50 MB). You can turn precompilation off under **View > Precompile game shaders**.
+
+Use Alt+Left and Alt+Right to go back or forward, Esc to return to the dashboard and F5 to reload.
+
+## Build and run
 
 Requires the .NET 10 SDK on Windows.
 
 ```powershell
-git clone --recursive <this repo>
+git clone --recursive https://github.com/djfox11/OdysseyParticleStudio.git
+cd OdysseyParticleStudio
 dotnet build OdysseyParticleStudio.sln
 dotnet run --project src/OdysseyParticleStudio -- "D:\Dumps\Super Mario Odyssey\romfs"
 ```
